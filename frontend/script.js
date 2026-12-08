@@ -1,4 +1,3 @@
-
 const form = document.getElementById("clientForm");
 const message = document.getElementById("formMessage");
 const button = document.getElementById("submitButton");
@@ -33,10 +32,23 @@ form.addEventListener("submit", async function(event) {
     try {
         const response = await fetch("/api/consultation", {
             method: "POST",
+            credentials: "same-origin",
             body: formData
         });
 
         const data = await response.json();
+
+        if (response.status === 401) {
+            message.textContent =
+                "You already have a patient account. Please sign in to your patient portal before submitting another consultation.";
+
+            const link = document.createElement("a");
+            link.href = "/patient.html";
+            link.textContent = " Sign in here.";
+            message.appendChild(link);
+
+            return;
+        }
 
         if (!response.ok) {
             throw new Error(data.error || "Submission failed.");
@@ -51,9 +63,16 @@ form.addEventListener("submit", async function(event) {
         currentAccessCode = data.access_code || "";
 
         document.getElementById("accessCode").textContent =
-            currentAccessCode || "Access code unavailable";
+            currentAccessCode ||
+            "Use your existing patient access code.";
 
+        copyButton.hidden = !currentAccessCode;
         copyButton.disabled = !currentAccessCode;
+        copyButton.textContent = "COPY ACCESS CODE";
+
+        message.textContent = currentAccessCode
+            ? "Please save your private access code. You will use it for all future consultations."
+            : "Your consultation has been added to your existing account.";
 
         resultCard.hidden = false;
         form.reset();

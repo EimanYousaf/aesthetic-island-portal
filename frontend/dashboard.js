@@ -142,7 +142,40 @@ function showConsultations() {
             photoLink.textContent = "View submitted photo";
             card.appendChild(photoLink);
         }
+const resetButton = document.createElement("button");
+resetButton.textContent = "Reset Access Code";
+resetButton.type = "button";
+resetButton.style.marginTop = "10px";
 
+resetButton.addEventListener("click", async function() {
+    if (!window.confirm("Have you verified the patient's identity?")) {
+        return;
+    }
+
+    resetButton.disabled = true;
+
+    try {
+        const response = await fetch(
+            "/api/consultations/" + consultation.id + "/reset-code",
+            {method: "POST"}
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Reset failed.");
+        }
+
+        alert("New patient access code: " + data.access_code);
+
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        resetButton.disabled = false;
+    }
+});
+
+card.appendChild(resetButton);
         // EXISTING STATUS CONTROLS
         const controls = document.createElement("div");
         controls.className = "statusControls";

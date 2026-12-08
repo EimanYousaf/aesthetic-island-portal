@@ -8,6 +8,7 @@ import secrets
 import hashlib
 import hmac
 import re
+from datetime import datetime, timedelta, timezone
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 FRONTEND = os.path.abspath(os.path.join(BASE, "../frontend"))
@@ -87,7 +88,12 @@ def create_database():
             FROM anon, authenticated
         """)
 
-
+        db.execute("""
+            ALTER TABLE patients
+            ADD COLUMN IF NOT EXISTS failed_attempts INTEGER DEFAULT 0,
+            ADD COLUMN IF NOT EXISTS locked_until TIMESTAMPTZ,
+            ADD COLUMN IF NOT EXISTS session_version INTEGER DEFAULT 1
+        """)
 # Protect NP routes
 def np_required(function):
     @wraps(function)
@@ -102,8 +108,22 @@ def np_required(function):
 def patient_required(function):
     @wraps(function)
     def wrapper(*args, **kwargs):
-        if not session.get("patient_id"):
+        patient_id = session.get("patient_id")
+
+        if not patient_id:
             return jsonify({"error": "Patient login required"}), 401
+
+        with connect() as db:
+            patient = db.execute("""
+                SELECT session_version
+                FROM patients
+                WHERE id = %s
+            """, (patient_id,)).fetchone()
+
+        if not patient or session.get("session_version") != patient["session_version"]:
+            session.clear()
+            return jsonify({"error": "Please log in again"}), 401
+
         return function(*args, **kwargs)
     return wrapper
 
@@ -121,6 +141,38 @@ def normalize_phone(value):
 # Protect access codes
 def hash_code(code):
     return hashlib.sha256(code.encode("utf-8")).hexdigest()
+
+
+
+def verify_access_code(db, patient, code):
+    now = datetime.now(timezone.utc)
+    locked = patient["locked_until"]
+
+    if locked and locked > now:
+        return False, 429
+
+    attempts = 0 if locked else patient["failed_attempts"]
+
+    if hmac.compare_digest(
+        patient["access_code_hash"], hash_code(code)
+    ):
+        db.execute("""
+            UPDATE patients
+            SET failed_attempts = 0, locked_until = NULL
+            WHERE id = %s
+        """, (patient["id"],))
+        return True, 200
+
+    attempts += 1
+    locked_until = now + timedelta(minutes=15) if attempts >= 5 else None
+
+    db.execute("""
+        UPDATE patients
+        SET failed_attempts = %s, locked_until = %s
+        WHERE id = %s
+    """, (attempts, locked_until, patient["id"]))
+
+    return False, 429 if locked_until else 401
 
 
 # Educational treatment information
@@ -283,37 +335,46 @@ def consultation():
         )
 
         patient = db.execute("""
-            SELECT id, name, access_code_hash
+            SELECT id, name, access_code_hash,
+                   failed_attempts, locked_until, session_version
             FROM patients
             WHERE phone = %s
+            FOR UPDATE
         """, (phone,)).fetchone()
 
         # Existing patient
         if patient:
-            authenticated = session.get("patient_id") == patient["id"]
-
-            valid_code = bool(supplied_code) and hmac.compare_digest(
-                patient["access_code_hash"],
-                hash_code(supplied_code)
+            authenticated = (
+                session.get("patient_id") == patient["id"]
+                and session.get("session_version") == patient["session_version"]
             )
 
-            if not authenticated and not valid_code:
-                return jsonify({
-                    "error": "Please log in to your patient portal before submitting another consultation."
-                }), 401
+            if not authenticated:
+                if not supplied_code:
+                    return jsonify({
+                        "error": "Please log in to your patient portal."
+                    }), 401
+
+                valid, status = verify_access_code(db, patient, supplied_code)
+
+                if not valid:
+                    return jsonify({
+                        "error": "Too many attempts. Try again in 15 minutes."
+                        if status == 429 else "Incorrect access code."
+                    }), status
 
             patient_id = patient["id"]
             name = patient["name"]
 
         # New patient
         else:
-            access_code = secrets.token_urlsafe(18)
+            access_code = f"{secrets.randbelow(10000):04d}"
 
             patient = db.execute("""
                 INSERT INTO patients
                 (name, phone, access_code_hash)
                 VALUES (%s, %s, %s)
-                RETURNING id
+                RETURNING id, session_version
             """, (
                 name,
                 phone,
@@ -345,6 +406,7 @@ def consultation():
 
     session.clear()
     session["patient_id"] = patient_id
+    session["session_version"] = patient["session_version"]
 
     return jsonify({
         "id": consultation_id,
@@ -479,7 +541,39 @@ def save_review(consultation_id):
         "status": "Reviewed"
     })
 
+@app.route(
+    "/api/consultations/<int:consultation_id>/reset-code",
+    methods=["POST"]
+)
+@np_required
+def reset_access_code(consultation_id):
+    new_code = f"{secrets.randbelow(10000):04d}"
 
+    with connect() as db:
+        patient = db.execute("""
+            UPDATE patients
+            SET access_code_hash = %s,
+                failed_attempts = 0,
+                locked_until = NULL,
+                session_version = session_version + 1
+            WHERE id = (
+                SELECT patient_id
+                FROM consultations
+                WHERE id = %s
+            )
+            RETURNING id
+        """, (
+            hash_code(new_code),
+            consultation_id
+        )).fetchone()
+
+        if not patient:
+            return jsonify({"error": "Patient not found"}), 404
+
+    return jsonify({
+        "access_code": new_code,
+        "message": "Access code reset successfully"
+    })
 # Patient login
 @app.route("/api/patient/login", methods=["POST"])
 def patient_login():
@@ -498,23 +592,31 @@ def patient_login():
 
     with connect() as db:
         patient = db.execute("""
-            SELECT id, access_code_hash
+            SELECT id, access_code_hash, failed_attempts,
+                   locked_until, session_version
             FROM patients
             WHERE phone = %s
+            FOR UPDATE
         """, (phone,)).fetchone()
 
-    if patient and hmac.compare_digest(
-        patient["access_code_hash"],
-        hash_code(code)
-    ):
+        if not patient:
+            return jsonify({
+                "error": "Phone number or access code not recognized"
+            }), 401
+
+        valid, status = verify_access_code(db, patient, code)
+
+        if not valid:
+            return jsonify({
+                "error": "Too many attempts. Try again in 15 minutes."
+                if status == 429 else "Phone number or access code not recognized"
+            }), status
+
         session.clear()
         session["patient_id"] = patient["id"]
+        session["session_version"] = patient["session_version"]
 
-        return jsonify({"message": "Logged in"})
-
-    return jsonify({
-        "error": "Phone number or access code not recognized"
-    }), 401
+    return jsonify({"message": "Logged in"})
 
 
 # Patient's latest consultation

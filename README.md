@@ -1,5 +1,6 @@
 # Aesthetic Island Aesthetic Review & Recommendation Portal
 https://aesthetic-island-portal.onrender.com/
+This application is hosted on Render's free tier. Please allow up to 60 seconds for the initial loading of the website due to server cold starts.
 
 ## Project Overview
 

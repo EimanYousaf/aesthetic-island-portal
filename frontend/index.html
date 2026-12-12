@@ -14,8 +14,9 @@
     <div class="links">
         <a href="#home">Home</a>
         <a href="#about">About</a>
-        <a href="#treatments">Treatments</a>
         <a href="#consultation">Consultation</a>
+        <a href="#treatments">Treatments</a>
+        <a href="#skincare">Skincare</a>
         <a href="patient.html">Patient Portal</a>
         <a href="dashboard.html">NP Portal</a>
     </div>
@@ -24,22 +25,29 @@
 <section id="home" class="home">
     <div class="homeText">
         <span class="eyebrow">WELCOME TO AESTHETIC ISLAND</span>
+
         <h1>Beauty,<br><em>on your terms.</em></h1>
+
         <p>
-            Discover treatments tailored to your skin,
+            Discover aesthetic treatments and professional
+            skincare tailored to your individual concerns,
             facial features, and personal goals.
-            Start with a consultation and receive guidance
-            from an aesthetic professional.
+            Your journey begins with a consultation.
         </p>
+
         <a class="mainButton" href="#consultation">
             START YOUR CONSULTATION
         </a>
-        <p class="smallText">Personalized care. Natural-looking results.</p>
+
+        <p class="smallText">
+            Personalized care. Natural-looking results.
+        </p>
     </div>
 
     <div class="homeImage">
         <img src="../images/hero.jpg"
              alt="Aesthetic Island featured client">
+
         <div class="photoCaption">
             <div>
                 <h3>ALYSSA GRASSIE</h3>
@@ -56,23 +64,28 @@
 </div>
 
 <section id="about" class="about">
+
     <span class="eyebrow">THE EXPERIENCE</span>
+
     <h2>A more personal approach<br>to aesthetics.</h2>
+
     <p class="sectionIntro">
         Every face is different, and so are your aesthetic goals.
-        Whether you are interested in improving your skin,
-        restoring volume, or enhancing your natural features,
-        our consultation process helps you better understand
-        your options before choosing a treatment.
+        Whether you are looking to improve your skin, restore
+        facial volume, or enhance your natural features,
+        our team is here to help you understand your options.
+        We believe that the right treatment begins with
+        understanding your individual concerns.
     </p>
 
     <div class="steps">
+
         <article class="step">
             <span>01</span>
-            <h3>Tell us about yourself</h3>
+            <h3>Share your concerns</h3>
             <p>
-                Share your concerns, aesthetic goals,
-                and any treatments you are interested in.
+                Tell us about your skin, aesthetic goals,
+                and anything you would like to improve.
             </p>
         </article>
 
@@ -80,29 +93,209 @@
             <span>02</span>
             <h3>Explore your options</h3>
             <p>
-                Learn about treatments that may address
-                your concerns and help you understand your options.
+                Learn about aesthetic treatments and skincare
+                that may address your individual concerns.
             </p>
         </article>
 
         <article class="step">
             <span>03</span>
-            <h3>Connect with your provider</h3>
+            <h3>Professional guidance</h3>
             <p>
                 Nurse Practitioner Eva Israilova can review
-                your consultation and provide personalized guidance.
+                your consultation and help guide your next steps.
             </p>
         </article>
+
     </div>
 </section>
 
+<section id="consultation" class="consultation">
+
+    <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+
+    <h2>Let's get to know you.</h2>
+
+    <div class="formIntro">
+
+        <h3>Why start with a consultation?</h3>
+
+        <p>
+            With so many aesthetic treatments and skincare
+            products available, it can be difficult to know
+            what is right for you. Searching online or relying
+            on social media can often leave you with more
+            questions than answers.
+        </p>
+
+        <p>
+            Our online consultation makes the process easier.
+            Instead of guessing which treatment or product
+            you need, you can share your concerns directly
+            with Nurse Practitioner Eva Israilova.
+        </p>
+
+        <p>
+            Complete the form from the comfort of your home,
+            receive professional guidance, and check your
+            consultation through our Patient Portal.
+            You do not need to know which treatment you want
+            before getting started.
+        </p>
+
+    </div>
+
+    <form id="clientForm">
+
+        <label for="name">Full Name</label>
+
+        <input id="name"
+               name="name"
+               type="text"
+               maxlength="100"
+               placeholder="Your full name"
+               required>
+
+        <label for="phone">Phone Number</label>
+
+        <input id="phone"
+               name="phone"
+               type="tel"
+               maxlength="25"
+               placeholder="Your phone number"
+               required>
+
+        <label for="concern">Your Main Concern</label>
+
+        <select id="concern" name="concern" required>
+
+            <option value="">Select your concern</option>
+
+            <option value="dry skin">Dry Skin</option>
+
+            <option value="acne">Acne and Breakouts</option>
+
+            <option value="fine lines">
+                Fine Lines and Wrinkles
+            </option>
+
+            <option value="uneven skin tone">
+                Uneven Skin Tone and Pigmentation
+            </option>
+
+            <option value="other">
+                Other Aesthetic or Skincare Concerns
+            </option>
+
+        </select>
+
+        <label for="details">
+            Describe Your Concerns or Goals
+        </label>
+
+        <textarea
+            id="details"
+            name="details"
+            rows="5"
+            maxlength="2000"
+            placeholder="Tell Eva about your concerns, skincare routine, desired results, or treatments you are interested in..."
+        ></textarea>
+
+        <p class="formNote">
+            You can include concerns such as lip volume,
+            facial balancing, under-eye hollowness,
+            acne scars, skin laxity, pigmentation,
+            or questions about your skincare routine.
+        </p>
+
+        <label for="photo">Upload Photo (Optional)</label>
+
+        <input id="photo"
+               name="photo"
+               type="file"
+               accept="image/jpeg,image/png">
+
+        <p class="formNote">
+            JPG or PNG, maximum 5 MB.
+        </p>
+
+        <label class="consent">
+
+            <input type="checkbox" id="consent" required>
+
+            <span>
+                I understand that treatment suitability
+                must be determined by a qualified provider.
+            </span>
+
+        </label>
+
+        <p class="formNote">
+            Capstone prototype: Please upload example images only.
+        </p>
+
+        <button id="submitButton" type="submit">
+            SUBMIT CONSULTATION
+        </button>
+
+        <p id="formMessage"
+           role="status"
+           aria-live="polite"></p>
+
+    </form>
+
+    <div id="resultCard" class="resultCard" hidden>
+
+        <span class="eyebrow">YOUR CONSULTATION</span>
+
+        <h3>Thank you for submitting.</h3>
+
+        <p id="resultId"></p>
+
+        <h4>General Treatment Information</h4>
+
+        <p id="resultTreatment"></p>
+
+        <p>
+            Your consultation is pending professional review.
+        </p>
+
+        <h4>Your Private Access Code</h4>
+
+        <p>
+            Save your access code. You will need it along
+            with your phone number to view your consultation
+            in the Patient Portal.
+        </p>
+
+        <p id="accessCode"
+           style="font-weight:bold;overflow-wrap:anywhere;"></p>
+
+        <button type="button" id="copyAccessCode">
+            COPY ACCESS CODE
+        </button>
+
+        <p>
+            <a href="patient.html" class="mainButton">
+                CHECK MY CONSULTATION
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
 <section id="treatments" class="treatments">
+
     <span class="eyebrow">OUR SERVICES</span>
+
     <h2>Explore our treatments.</h2>
+
     <p class="sectionIntro">
         From injectables and facial rejuvenation to advanced
-        skincare, discover treatments designed to address
-        different aesthetic concerns and personal goals.
+        skin treatments, discover the different options
+        available at Aesthetic Island. Every treatment
+        begins with understanding your individual goals.
     </p>
 
     <div class="treatmentGrid">
@@ -123,7 +316,7 @@
             <p>
                 A purified botulinum toxin treatment used
                 to soften expression lines and create
-                a more refreshed appearance.
+                a refreshed appearance.
             </p>
         </article>
 
@@ -153,7 +346,7 @@
             <p>
                 Hyaluronic acid fillers designed to address
                 facial volume loss, folds, lip enhancement,
-                and contouring, depending on the product.
+                and facial contouring.
             </p>
         </article>
 
@@ -288,121 +481,477 @@
         </article>
 
     </div>
-</section>
 
-<section id="consultation" class="consultation">
-    <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
-    <h2>Let's get to know you.</h2>
-    <p class="formIntro">
-        Share your concerns and aesthetic goals with us.
-        Your consultation will be available for professional review.
+    <p class="sectionIntro" style="margin-top:30px;">
+        Treatment suitability, potential risks, and expected
+        results are discussed during a professional consultation.
     </p>
 
-    <form id="clientForm">
-
-        <label for="name">Full Name</label>
-        <input id="name" name="name" type="text"
-               maxlength="100"
-               placeholder="Your full name" required>
-
-        <label for="phone">Phone Number</label>
-        <input id="phone" name="phone" type="tel"
-               maxlength="25"
-               placeholder="Your phone number" required>
-
-        <label for="concern">Your Main Concern</label>
-        <select id="concern" name="concern" required>
-            <option value="">Select your concern</option>
-            <option value="dry skin">Dry Skin</option>
-            <option value="acne">Acne</option>
-            <option value="fine lines">Fine Lines and Wrinkles</option>
-            <option value="uneven skin tone">Uneven Skin Tone</option>
-            <option value="other">Other Facial or Skin Concerns</option>
-        </select>
-
-        <label for="details">
-            Describe Your Concerns or Goals
-        </label>
-
-        <textarea
-            id="details"
-            name="details"
-            rows="5"
-            maxlength="2000"
-            placeholder="Tell Eva about your concerns, desired results, or treatments you are interested in..."
-        ></textarea>
-
-        <p class="formNote">
-            You can include concerns such as lip volume,
-            facial balancing, under-eye hollowness,
-            skin laxity, acne scars, or pigmentation.
-        </p>
-
-        <label for="photo">Upload Photo (Optional)</label>
-        <input id="photo" name="photo" type="file"
-               accept="image/jpeg,image/png">
-
-        <p class="formNote">JPG or PNG, maximum 5 MB.</p>
-
-        <label class="consent">
-            <input type="checkbox" id="consent" required>
-            <span>
-                I understand that treatment suitability
-                must be determined by a qualified provider.
-            </span>
-        </label>
-
-        <p class="formNote">
-            Capstone prototype: Please upload example images only.
-        </p>
-
-        <button id="submitButton" type="submit">
-            SUBMIT CONSULTATION
-        </button>
-
-        <p id="formMessage" role="status" aria-live="polite"></p>
-    </form>
-
-    <div id="resultCard" class="resultCard" hidden>
-        <span class="eyebrow">YOUR CONSULTATION</span>
-
-        <h3>Thank you for submitting.</h3>
-
-        <p id="resultId"></p>
-
-        <h4>General Treatment Information</h4>
-        <p id="resultTreatment"></p>
-
-        <p>Your consultation is pending professional review.</p>
-
-        <h4>Your Private Access Code</h4>
-        <p>
-            Save your access code. You will need it
-            along with your phone number to view
-            your consultation in the Patient Portal.
-        </p>
-
-        <p id="accessCode"
-           style="font-weight:bold;overflow-wrap:anywhere;"></p>
-
-        <button type="button" id="copyAccessCode">
-            COPY ACCESS CODE
-        </button>
-
-        <p>
-            <a href="patient.html" class="mainButton">
-                CHECK MY CONSULTATION
-            </a>
-        </p>
+    <div style="text-align:center; margin-top:25px;">
+        <a class="mainButton" href="#consultation">
+            FIND THE RIGHT TREATMENT FOR YOU
+        </a>
     </div>
+
+</section>
+
+<section id="skincare" class="treatments">
+
+    <span class="eyebrow">PROFESSIONAL SKINCARE</span>
+
+    <h2>Healthy skin starts here.</h2>
+
+    <p class="sectionIntro">
+        Skincare is an important part of maintaining healthy
+        skin and complementing aesthetic treatments.
+        At Aesthetic Island, we proudly carry the complete
+        product lines from Revision Skincare and Vivant Skin Care.
+    </p>
+
+    <p class="sectionIntro">
+        Every member of our staff receives extensive training
+        in skincare, product ingredients, application,
+        and personalized skincare routines. Whether you are
+        dealing with acne, dryness, pigmentation, fine lines,
+        or other skin concerns, our team is here to help.
+    </p>
+
+    <div class="treatmentGrid">
+
+        <article class="treatmentCard">
+
+            <span>01 / PROFESSIONAL SKINCARE</span>
+
+            <h3>Revision Skincare</h3>
+
+            <p>
+                Professional skincare focused on visible
+                signs of aging, hydration, discoloration,
+                skin firmness, and daily sun protection.
+                We carry the complete Revision Skincare line.
+            </p>
+
+            <details>
+
+                <summary style="cursor:pointer; font-weight:bold;">
+                    Explore featured Revision products
+                </summary>
+
+                <ul style="line-height:1.8; padding-left:20px;">
+
+                    <li>
+                        <strong>C+ Correcting Complex 30%</strong>
+                        — Vitamin C serum for brightness
+                        and antioxidant protection.
+                    </li>
+
+                    <li>
+                        <strong>D·E·J Face Cream</strong>
+                        — Supports hydration, firmness,
+                        and the appearance of aging skin.
+                    </li>
+
+                    <li>
+                        <strong>D·E·J Eye Cream</strong>
+                        — Addresses visible signs of aging
+                        around the eyes.
+                    </li>
+
+                    <li>
+                        <strong>D·E·J Night Face Cream</strong>
+                        — Supports overnight skin renewal.
+                    </li>
+
+                    <li>
+                        <strong>D·E·J Daily Boosting Serum</strong>
+                        — Supports skin vitality and firmness.
+                    </li>
+
+                    <li>
+                        <strong>Revox Line Relaxer</strong>
+                        — Targets visible expression lines.
+                    </li>
+
+                    <li>
+                        <strong>HA HydraSerum+</strong>
+                        — Helps improve hydration and
+                        the appearance of skin plumpness.
+                    </li>
+
+                    <li>
+                        <strong>DermProtect Barrier Defense</strong>
+                        — Supports the skin's moisture barrier.
+                    </li>
+
+                    <li>
+                        <strong>Advanced Pigment Corrector+</strong>
+                        — Addresses visible discoloration
+                        and uneven skin tone.
+                    </li>
+
+                    <li>
+                        <strong>Tone+ Correcting Pads</strong>
+                        — Helps improve the appearance
+                        of uneven skin tone.
+                    </li>
+
+                    <li>
+                        <strong>Intellishade Collection</strong>
+                        — Daily sun protection combined
+                        with skincare benefits.
+                    </li>
+
+                    <li>
+                        <strong>Nectifirm Collection</strong>
+                        — Skincare designed for the neck
+                        and décolletage.
+                    </li>
+
+                    <li>
+                        <strong>Brightening Facial Wash</strong>
+                        — Facial cleanser that helps
+                        improve the appearance of dull skin.
+                    </li>
+
+                    <li>
+                        <strong>Gentle Foaming Cleanser</strong>
+                        — Gentle daily facial cleansing.
+                    </li>
+
+                    <li>
+                        <strong>Papaya Enzyme Cleanser</strong>
+                        — Cleansing and exfoliation.
+                    </li>
+
+                    <li>
+                        <strong>Retinol Complete Collection</strong>
+                        — Retinol-based skincare for
+                        texture and visible signs of aging.
+                    </li>
+
+                    <li>
+                        <strong>YouthFull Lip Replenisher</strong>
+                        — Hydration and care for the lips.
+                    </li>
+
+                    <li>
+                        <strong>Finishing Touch</strong>
+                        — Exfoliation for smoother-looking skin.
+                    </li>
+
+                </ul>
+
+            </details>
+
+            <p style="margin-top:20px;">
+                The complete Revision Skincare collection
+                is available at Aesthetic Island.
+            </p>
+
+            <a href="https://revisionskincare.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                EXPLORE THE FULL REVISION COLLECTION
+            </a>
+
+        </article>
+
+        <article class="treatmentCard">
+
+            <span>02 / PROFESSIONAL SKINCARE</span>
+
+            <h3>Vivant Skin Care</h3>
+
+            <p>
+                Targeted skincare designed to address acne,
+                pigmentation, uneven texture, and visible
+                signs of aging. We carry the complete
+                Vivant Skin Care line, including FF3.
+            </p>
+
+            <details>
+
+                <summary style="cursor:pointer; font-weight:bold;">
+                    Explore featured Vivant products
+                </summary>
+
+                <ul style="line-height:1.8; padding-left:20px;">
+
+                    <li>
+                        <strong>Mandelic Acid 3-in-1 Wash</strong>
+                        — Cleansing and exfoliation for
+                        blemish-prone skin.
+                    </li>
+
+                    <li>
+                        <strong>8% Mandelic Acid Serum</strong>
+                        — Targets blemishes and uneven tone.
+                    </li>
+
+                    <li>
+                        <strong>15% Mandelic Acid Serum</strong>
+                        — Advanced exfoliation and brightening.
+                    </li>
+
+                    <li>
+                        <strong>Green Tea Cleanser</strong>
+                        — Daily antioxidant facial cleanser.
+                    </li>
+
+                    <li>
+                        <strong>Daily Repair Pads</strong>
+                        — Exfoliating pads for uneven texture.
+                    </li>
+
+                    <li>
+                        <strong>Derm-A-Gel</strong>
+                        — Vitamin A-based skincare for
+                        skin renewal and blemish-prone skin.
+                    </li>
+
+                    <li>
+                        <strong>Exfol-A</strong>
+                        — Advanced vitamin A-based skincare.
+                    </li>
+
+                    <li>
+                        <strong>Exfol-A Forte</strong>
+                        — Intensive vitamin A-based formula.
+                    </li>
+
+                    <li>
+                        <strong>Pure C + E</strong>
+                        — Antioxidant skincare for daily care.
+                    </li>
+
+                    <li>
+                        <strong>Totaloe</strong>
+                        — Lightweight soothing hydration.
+                    </li>
+
+                    <li>
+                        <strong>Rejuv Rx</strong>
+                        — Skincare targeting visible signs
+                        of aging.
+                    </li>
+
+                    <li>
+                        <strong>Allantoin</strong>
+                        — Soothing and moisturizing care.
+                    </li>
+
+                    <li>
+                        <strong>Cleansing Milk</strong>
+                        — Gentle cleansing for dry
+                        or sensitive skin.
+                    </li>
+
+                    <li>
+                        <strong>Wink Eye Rejuvenation Cream</strong>
+                        — Skincare for the delicate eye area.
+                    </li>
+
+                    <li>
+                        <strong>Marine Skin Nourishment Cream</strong>
+                        — Moisturizing care for dry skin.
+                    </li>
+
+                    <li>
+                        <strong>Daily Sun Protection</strong>
+                        — Helps protect skin from UV exposure.
+                    </li>
+
+                </ul>
+
+                <h3>FF3 Collection</h3>
+
+                <p>
+                    Specialized skincare for changing skin
+                    needs, including dryness, visible aging,
+                    and concerns associated with hormonal
+                    fluctuations.
+                </p>
+
+                <p>
+                    Ask our trained staff about the complete
+                    FF3 collection and which products may
+                    complement your skincare routine.
+                </p>
+
+            </details>
+
+            <p style="margin-top:20px;">
+                The complete Vivant Skin Care collection,
+                including FF3, is available at Aesthetic Island.
+            </p>
+
+            <a href="https://www.vivantskincare.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                EXPLORE THE FULL VIVANT COLLECTION
+            </a>
+
+        </article>
+
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+
+        <h3>Not sure which products are right for you?</h3>
+
+        <p class="sectionIntro">
+            You do not need to figure out your skincare
+            routine alone. Our trained staff can help you
+            understand your skin concerns, learn about
+            product ingredients, and build a routine
+            suited to your individual needs.
+        </p>
+
+        <p class="sectionIntro">
+            If you have questions about a product,
+            your current skincare routine, or a specific
+            skin concern, give us a call or complete
+            our online consultation form.
+        </p>
+
+        <a class="mainButton" href="tel:+19178090570">
+            CALL US: (917) 809-0570
+        </a>
+
+        <br><br>
+
+        <a class="mainButton" href="#consultation">
+            START YOUR SKINCARE CONSULTATION
+        </a>
+
+    </div>
+
+</section>
+
+<section id="discover" class="about">
+
+    <span class="eyebrow">DISCOVER MORE</span>
+
+    <h2>Get to know Aesthetic Island.</h2>
+
+    <p class="sectionIntro">
+        Want to learn more about our treatments, skincare,
+        and professional training? Visit our official
+        websites to explore before-and-after photos,
+        educational videos, treatment information,
+        and professional aesthetic training programs.
+    </p>
+
+    <div class="steps">
+
+        <article class="step">
+
+            <span>01</span>
+
+            <h3>Treatments and Results</h3>
+
+            <p>
+                Explore our services, treatment information,
+                and before-and-after photographs.
+            </p>
+
+            <a href="https://www.aestheticislandnyc.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LEARN MORE
+            </a>
+
+        </article>
+
+        <article class="step">
+
+            <span>02</span>
+
+            <h3>Professional Training</h3>
+
+            <p>
+                Learn more about aesthetic education,
+                professional injector training,
+                and hands-on learning opportunities.
+            </p>
+
+            <a href="https://aestheticislandtraining.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                EXPLORE TRAINING
+            </a>
+
+        </article>
+
+        <article class="step">
+
+            <span>03</span>
+
+            <h3>Contact Our Team</h3>
+
+            <p>
+                Have questions about treatments,
+                skincare, or scheduling an appointment?
+                Our team is here to help.
+            </p>
+
+            <a href="tel:+19178090570">
+                CALL AESTHETIC ISLAND
+            </a>
+
+        </article>
+
+    </div>
+
+    <div style="text-align:center; margin-top:35px;">
+
+        <a class="mainButton"
+           href="https://www.aestheticislandnyc.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+            VISIT OUR OFFICIAL WEBSITE
+        </a>
+
+        <br><br>
+
+        <a class="mainButton"
+           href="https://aestheticislandtraining.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+            VISIT AESTHETIC ISLAND TRAINING
+        </a>
+
+    </div>
+
 </section>
 
 <footer>
+
     <h2>AESTHETIC ISLAND</h2>
+
     <p>Beauty, on your terms.</p>
+
+    <p>
+        <a href="tel:+19178090570"
+           style="color:inherit;">
+            (917) 809-0570
+        </a>
+    </p>
+
+    <p>
+        <a href="https://www.aestheticislandnyc.com/"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="color:inherit;">
+            www.aestheticislandnyc.com
+        </a>
+    </p>
+
     <p>© 2026 Aesthetic Island · Capstone Project</p>
+
 </footer>
 
 <script src="script.js"></script>
+
 </body>
 </html>
